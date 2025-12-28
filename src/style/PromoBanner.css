@@ -1,0 +1,148 @@
+.promo-banner-container {
+  max-width: 1280px;
+  margin: 4rem auto;
+  padding: 0 1rem;
+}
+
+.promo-banner {
+  display: flex;
+  height: 400px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.promo-image-section {
+  width: 30%;
+  position: relative;
+  background-color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.promo-image-section img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.promo-banner:hover .promo-image-section img {
+  transform: scale(1.05);
+}
+
+.new-arrival-badge {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background-color: #d4a373;
+  color: #fff;
+  padding: 0.5rem 1.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  z-index: 10;
+  letter-spacing: 1px;
+}
+
+.promo-content-section {
+  width: 70%;
+  background-color: #3E2723; /* Dark brown matching the reference */
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 5rem;
+  position: relative;
+}
+
+/* Optional pattern overlay for texture */
+.promo-content-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1px);
+  background-size: 20px 20px;
+  pointer-events: none;
+}
+
+.promo-content-section h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 3.5rem;
+  margin-bottom: 1rem;
+  line-height: 1.1;
+  font-weight: 700;
+}
+
+.promo-content-section p {
+  font-size: 1.1rem;
+  margin-bottom: 2.5rem;
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: 300;
+  letter-spacing: 0.5px;
+}
+
+.shop-now-btn {
+  width: fit-content;
+  padding: 1rem 2.5rem;
+  background-color: #fff;
+  color: #3E2723;
+  border: none;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.shop-now-btn:hover {
+  background-color: #d4a373;
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+@media (max-width: 1024px) {
+  .promo-content-section h2 {
+    font-size: 2.5rem;
+  }
+  
+  .promo-content-section {
+    padding: 0 3rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .promo-banner {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .promo-image-section, .promo-content-section {
+    width: 100%;
+  }
+
+  .promo-image-section {
+    height: 300px;
+  }
+
+  .promo-content-section {
+    padding: 3rem 1.5rem;
+    text-align: center;
+  }
+
+  .promo-content-section h2 {
+    font-size: 2rem;
+  }
+  
+  .shop-now-btn {
+    margin: 0 auto;
+  }
+}

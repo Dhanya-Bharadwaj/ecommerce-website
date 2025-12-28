@@ -1,0 +1,279 @@
+.top-bar {
+  background-color: #5D001E;
+  color: #fff;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1001;
+  box-shadow: 0 1px 5px rgba(0,0,0,0.1);
+}
+
+.top-bar-container {
+  max-width: 1200px;
+  width: 100%;
+  padding: 0 2rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  overflow: hidden;
+}
+
+.top-bar-message {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.navbar {
+  position: fixed;
+  top: 40px; /* Matches top-bar height */
+  width: 100%;
+  z-index: 1000;
+  background-color: #ffffff; /* Solid background by default for "below" feel */
+  padding: 0.8rem 2rem;
+  transition: all 0.3s ease;
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+.navbar.scrolled {
+  background-color: rgba(255, 255, 255, 0.98);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  padding: 0.6rem 2rem;
+}
+
+.navbar-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navbar-logo {
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+}
+
+.navbar-logo h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  color: #1a1a1a;
+  margin: 0;
+  letter-spacing: -0.5px;
+}
+
+.navbar-logo span {
+  color: #d4a373;
+  font-weight: 400;
+  font-style: italic;
+}
+
+.navbar-links {
+  display: flex;
+  gap: 2.5rem;
+}
+
+.navbar-links a {
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  position: relative;
+  padding-bottom: 5px;
+  transition: color 0.3s ease;
+}
+
+.navbar-links a::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: 0;
+  left: 50%;
+  background-color: #d4a373;
+  transition: all 0.3s ease;
+  transform: translateX(-50%);
+}
+
+.navbar-links a:hover {
+  color: #d4a373;
+}
+
+.navbar-links a:hover::after {
+  width: 100%;
+}
+
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  background: #f5f5f5;
+  padding: 0.6rem 1.2rem;
+  border-radius: 30px;
+  border: 1px solid transparent;
+  transition: all 0.3s ease;
+  width: 200px;
+}
+
+.search-bar:focus-within {
+  background: #fff;
+  border-color: #d4a373;
+  box-shadow: 0 0 0 3px rgba(212, 163, 115, 0.1);
+  width: 240px;
+}
+
+.search-bar input {
+  border: none;
+  background: transparent;
+  outline: none;
+  margin-right: 0.5rem;
+  font-size: 0.9rem;
+  width: 100%;
+  color: #333;
+}
+
+.search-bar svg {
+  color: #888;
+  transition: color 0.3s ease;
+}
+
+.search-bar:focus-within svg {
+  color: #d4a373;
+}
+
+.icon {
+  cursor: pointer;
+  color: #333;
+  transition: all 0.3s ease;
+}
+
+.icon:hover {
+  color: #d4a373;
+  transform: translateY(-2px);
+}
+
+.cart-icon {
+  position: relative;
+  cursor: pointer;
+}
+
+.cart-count {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background-color: #5D001E;
+  color: white;
+  font-size: 0.7rem;
+  font-weight: bold;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #fff;
+}
+
+
+.search-bar input {
+  border: none;
+  background: transparent;
+  outline: none;
+  padding-right: 0.5rem;
+  width: 150px;
+  font-size: 0.9rem;
+}
+
+.icon {
+  cursor: pointer;
+  color: #333;
+  transition: transform 0.2s ease;
+}
+
+.icon:hover {
+  transform: scale(1.1);
+  color: #d4a373;
+}
+
+.cart-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.cart-count {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background-color: #d4a373;
+  color: white;
+  font-size: 0.7rem;
+  padding: 2px 6px;
+  border-radius: 50%;
+}
+
+.menu-icon {
+  display: none;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    padding: 1rem;
+  }
+
+  .navbar-links {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: white;
+    flex-direction: column;
+    gap: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-in-out;
+    box-shadow: 0 10px 10px rgba(0, 0, 0, 0.05);
+  }
+
+  .navbar-links.active {
+    max-height: 300px;
+    padding: 1rem 0;
+  }
+
+  .navbar-links a {
+    padding: 1rem 2rem;
+    width: 100%;
+    border-bottom: 1px solid #f0f0f0;
+  }
+
+  .search-bar {
+    display: none;
+  }
+
+  .menu-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #333;
+  }
+
+  .navbar-actions {
+    gap: 1rem;
+  }
+}

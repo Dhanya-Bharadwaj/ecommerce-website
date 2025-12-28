@@ -1,0 +1,13 @@
+.App {
+  text-align: center;
+}
+
+main {
+  padding-bottom: 4rem;
+}
+
+.footer p {
+  margin: 0;
+  font-size: 0.9rem;
+  opacity: 0.8;
+}

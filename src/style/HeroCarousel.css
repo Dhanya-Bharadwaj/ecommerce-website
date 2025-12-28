@@ -1,0 +1,159 @@
+.hero-carousel {
+  position: relative;
+  height: 60vh;
+  width: 100%;
+  overflow: hidden;
+  background-color: #f0f0f0;
+  border-bottom: 4px double #d4a373;
+  margin-top: 110px; /* Push below fixed header (TopBar + Navbar) */
+}
+
+.slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  perspective: 1000px;
+}
+
+.slide-content {
+  max-width: 800px;
+  padding: 0 20px;
+  transform-style: preserve-3d;
+}
+
+.slide-content h2 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  font-family: 'Playfair Display', serif;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.slide-content p {
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+  font-weight: 300;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.shop-now-btn {
+  padding: 0.8rem 2.5rem;
+  font-size: 1rem;
+  background-color: #d4a373;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+}
+
+.shop-now-btn:hover {
+  background-color: #bc8a5f;
+}
+
+.carousel-control {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  color: white;
+  padding: 10px;
+  cursor: pointer;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.3s ease;
+  z-index: 10;
+}
+
+.carousel-control:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.carousel-control.prev {
+  left: 20px;
+}
+
+.carousel-control.next {
+  right: 20px;
+}
+
+.carousel-dots {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  z-index: 10;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.dot.active {
+  background: white;
+  width: 25px;
+  border-radius: 5px;
+}
+
+@media (max-width: 768px) {
+  .hero-carousel {
+    height: 50vh; /* Increased for mobile as well */
+  }
+
+  .slide-content h2 {
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .slide-content p {
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .shop-now-btn {
+    padding: 0.6rem 1.8rem;
+    font-size: 0.9rem;
+  }
+
+  .carousel-control {
+    padding: 6px;
+  }
+
+  .carousel-control svg {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-carousel {
+    height: 45vh; /* Increased for small mobile */
+  }
+
+  .slide-content h2 {
+    font-size: 1.5rem;
+  }
+
+  .carousel-control {
+    display: none; /* Hide arrows on very small screens to save space */
+  }
+}
