@@ -44,7 +44,9 @@ const ProductCard = ({ product }) => {
   );
 };
 
-const ProductSection = ({ title, subtitle, id, products, hideTitle }) => {
+const ProductSection = ({ title, subtitle, id, products, hideTitle, viewMoreLink }) => {
+  const navigate = useNavigate();
+
   return (
     <section className="product-section" id={id}>
       <div className="container">
@@ -77,6 +79,19 @@ const ProductSection = ({ title, subtitle, id, products, hideTitle }) => {
             <ProductCard key={product.id} product={product} />
           ))}
         </div>
+        
+        {viewMoreLink && (
+          <div className="view-more-container" style={{ textAlign: 'center', marginTop: '40px' }}>
+            <motion.button
+              className="view-more-btn"
+              onClick={() => navigate(viewMoreLink)}
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              View More
+            </motion.button>
+          </div>
+        )}
       </div>
     </section>
   );

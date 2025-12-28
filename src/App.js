@@ -12,6 +12,7 @@ import Testimonials from './components/Testimonials';
 import Footer from './components/Footer';
 import ScrollToTop from './components/ScrollToTop';
 import CartDrawer from './components/CartDrawer';
+import CollectionPage from './components/CollectionPage';
 import { products } from './data';
 import './App.css';
 
@@ -28,6 +29,7 @@ const Home = () => (
         subtitle="BECAUSE EVERYONE LOVES THEM!" 
         id="best-seller" 
         products={bestSellers} 
+        viewMoreLink="/collections/best-sellers"
       />
       <PromoBanner />
       <ProductSection 
@@ -35,6 +37,7 @@ const Home = () => (
         subtitle="TRENDING STYLES YOU CAN'T MISS" 
         id="top-seller" 
         products={topSellers} 
+        viewMoreLink="/collections/top-sellers"
       />
       <VideoBanner />
       <ProductSection 
@@ -42,6 +45,7 @@ const Home = () => (
         subtitle="HANDPICKED ELEGANCE JUST FOR YOU" 
         id="our-clothings" 
         products={ourClothings} 
+        viewMoreLink="/collections/our-clothings"
       />
       <FeaturesSection />
       <Testimonials />
@@ -109,6 +113,7 @@ function App() {
             path="/product/:id" 
             element={<ProductDetail addToCart={addToCart} />} 
           />
+          <Route path="/collections/:category" element={<CollectionPage />} />
         </Routes>
         <Footer />
       </div>
